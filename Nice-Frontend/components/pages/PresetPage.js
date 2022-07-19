@@ -1,0 +1,84 @@
+import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
+import { useRouter } from 'next/router';
+import homeBalls2 from '../images/SVG/homeBalls2.png';
+import presetBg from "../images/SVG/presetBg.svg";
+
+export default function PresetPage() {
+    const router = useRouter();
+    const [txtAppear, setTxtAppear] = useState(<h3 style={{position: "relative", visibility: "hidden"}} > Plan your time at Rice.</h3>);
+    const [bgTransparent, setBgTransparent] = useState("")
+    const [bgBallImg, setBallImg] = useState(<Image src={homeBalls2} priority={true} style={{visibility: "hidden"}}/>)
+    const [form, setForm] = useState(<></>)
+
+    const formInput = 
+    <form onSubmit = {onFormSubmit} className = "p-5 appear-up">
+        <div className="d-flex mb-3">
+            <div className="my-3"> My Planned Major(s) </div>
+            <div className="input-group mb-3">
+                <input type="text" className="form-control m-3 mb-0 rounded"/>
+            </div>
+            <button className="rounded-corners bg-purple text-white px-3 mt-3 mb-4">Add</button>
+        </div>
+        <div className="d-flex mb-3">
+            <div className="my-3"> My Planned Minor(s) </div>
+            <div className="input-group mb-3">
+                <input type="text" className="form-control m-3 mb-0 rounded bg-light"/>
+            </div>
+            <button className="rounded-corners bg-purple text-white px-3 mt-3 mb-4">Add</button>
+        </div>
+        <div className="d-flex mb-3">
+            <div className="my-3">I plan to graduate in </div>
+            <input type="number" className="m-3 rounded text-center"/>
+            <div className="my-3">years. </div>
+        </div>
+        <div className='d-flex justify-content-end'>
+            <button type = "submit" className="rounded-corners bg-purple text-white px-3 py-2 glowing-border-purple border-transparent">Start My Planning</button>
+        </div>
+    </form>
+    
+    function onFormSubmit(e){
+        e.preventDefault();
+        router.push('/degreetable')
+    }
+
+    useEffect(()=>{
+        const txt = <h3 className="appear-down" style={{position: "relative"}}>Plan your time at Rice.</h3>
+        const ballImg = <Image src={homeBalls2} priority={true} className="appear-down"/>
+        setTimeout(()=>{
+            setBgTransparent("bg-transparent")
+        }, 1400)
+        setTimeout(()=>{
+            setBallImg(ballImg)
+        }, 400)
+        setTimeout(()=>{
+            setTxtAppear(txt)
+        }, 900)
+        setTimeout(()=>{
+            setForm(formInput)
+        }, 1500)
+
+    }, [])
+
+    return (
+        <div className="text-white box-expand-vertical bg-black p-5">
+            <div className="bg-image-wrap">
+                <Image src={presetBg} priority={true}/>
+                <div className={'box-black move-right ' + bgTransparent}></div>
+            </div>
+            <div className="row position-relative">
+                <div className="text-center box-expand-vertical col-7 d-flex flex-column justify-content-center">
+                    {txtAppear}
+                    <div style={{padding: 40, margin: 20}}>
+                        {bgBallImg}
+                    </div>
+                </div>
+                <div className="col-5 d-flex align-items-end pb-3">
+                    {form}
+                </div>
+            </div>
+
+            
+        </div>
+    );
+}
