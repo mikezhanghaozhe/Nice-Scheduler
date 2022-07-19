@@ -324,5 +324,5 @@ class handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header('Content-type', 'application/json')
         self.end_headers()
-        self.wfile.write(json.dumps(create_new_sched(data)))
+        self.wfile.write(json.dumps(create_new_sched(data)).encode(encoding='utf-8'))
         return
