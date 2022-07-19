@@ -1,0 +1,12 @@
+{
+    "functions": {
+      "api/course_scheduler.js": {
+        "memory": 3008,
+        "excludeFiles": "*"
+      },
+      "api/*.js": {
+        "memory": 3008,
+        "maxDuration": 30
+      }
+    }
+  }
