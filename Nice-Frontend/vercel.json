@@ -1,6 +1,6 @@
 {
     "functions": {
-      "api/course_scheduler.js": {
+      "api/course_scheduler.py": {
         "memory": 512
       }
     }
