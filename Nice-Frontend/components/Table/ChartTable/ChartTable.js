@@ -1,13 +1,12 @@
-import React, {useState, useMemo, useEffect} from 'react';
-import SchedualTable from '../SchedualTable/SchedualTable';
-import ChartYearTable from './ChartYearTable';
+import React, { useState, useMemo, useEffect } from "react";
+import SchedualTable from "../SchedualTable/SchedualTable";
+import ChartYearTable from "./ChartYearTable";
 
 export default function ChartTable(props) {
-
   const zoom = props.zoom;
 
   const setZoom = props.setZoom;
-  
+
   const processedHistoryCourses = useMemo(() => {
     /**
      * Serves as an adpater for user's history courses imported from outside
@@ -41,54 +40,58 @@ export default function ChartTable(props) {
   }, [chartCourses]);
 
   // temporary function to test endpoint api
-  const planner = useEffect(()=>{
-    // fetch(process.env.NEXT_PUBLIC_PLAN_URL,{
-    //   method: 'POST',
-    //   mode: 'no-cors', // no-cors, *cors, same-origin
-    //   headers: {
-    //     'Content-Type': 'text/plain'
-    //   },
-    //   body: JSON.stringify(chartCourses) 
-    // }).then(res=>res.json())
-    // .then(data=>console.log(data))
-  }, [chartCourses])
+  const planner = useEffect(() => {
+    fetch(process.env.NEXT_PUBLIC_PLAN_URL, {
+      method: "GET",
+      // mode: 'no-cors', // no-cors, *cors, same-origin
+      // headers: {
+      //   'Content-Type': 'text/plain'
+      // },
+      // body: JSON.stringify(chartCourses),
+    })
+      .then((res) => console.log(res))
+      .then((data) => console.log(data));
+  }, [chartCourses]);
 
-  return (
-    zoom ?
-      <SchedualTable zoom = {zoom}  setZoom = {setZoom} year={1} semester = {"Spring"}/>
-    :
-      <div className='container p-3 text-white'>
-        <ChartYearTable key={1}
-                        yearPos={1}
-                        setChartCourses={setChartCourses}
-                        historyCourses={processedHistoryCourses}
-                        zoom = {zoom}   
-                        setZoom = {setZoom}
-          />
+  return zoom ? (
+    <SchedualTable zoom={zoom} setZoom={setZoom} year={1} semester={"Spring"} />
+  ) : (
+    <div className="container p-3 text-white">
+      <ChartYearTable
+        key={1}
+        yearPos={1}
+        setChartCourses={setChartCourses}
+        historyCourses={processedHistoryCourses}
+        zoom={zoom}
+        setZoom={setZoom}
+      />
 
-        <ChartYearTable key={2}
-                        yearPos={2}
-                        setChartCourses={setChartCourses}
-                        historyCourses={processedHistoryCourses}
-                        zoom = {zoom}   
-                        setZoom = {setZoom}
-          />
+      <ChartYearTable
+        key={2}
+        yearPos={2}
+        setChartCourses={setChartCourses}
+        historyCourses={processedHistoryCourses}
+        zoom={zoom}
+        setZoom={setZoom}
+      />
 
-        <ChartYearTable key={3}
-                        yearPos={3}
-                        setChartCourses={setChartCourses}
-                        historyCourses={processedHistoryCourses}
-                        zoom = {zoom}
-                        setZoom = {setZoom}
-          />
-        
-        <ChartYearTable key={4}
-                        yearPos={4}
-                        setChartCourses={setChartCourses}
-                        historyCourses={processedHistoryCourses}
-                        zoom = {zoom}   
-                        setZoom = {setZoom}
-          />
-      </div>
-  )
+      <ChartYearTable
+        key={3}
+        yearPos={3}
+        setChartCourses={setChartCourses}
+        historyCourses={processedHistoryCourses}
+        zoom={zoom}
+        setZoom={setZoom}
+      />
+
+      <ChartYearTable
+        key={4}
+        yearPos={4}
+        setChartCourses={setChartCourses}
+        historyCourses={processedHistoryCourses}
+        zoom={zoom}
+        setZoom={setZoom}
+      />
+    </div>
+  );
 }
