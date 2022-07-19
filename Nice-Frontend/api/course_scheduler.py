@@ -2,7 +2,6 @@ import json
 import time
 from http.server import BaseHTTPRequestHandler
 from datetime import datetime
-from multiprocessing.pool import ThreadPool
 
 
 # f = open("Modeling/alterMemoFull.json", "r")
@@ -257,8 +256,8 @@ def new_sched(name_lst):
         p_len -= 1
     # Get 10 schedules
     to_proc = []
-    for i in range(1):
-        element = ps[0]
+    for i in range(5):
+        element = ps[i * len(ps)//5]
         tb = [[]] * 12
         tb[0] = element[:]
         for i in range(len(tb[0])):
@@ -282,11 +281,11 @@ def new_sched(name_lst):
         start_sched(lst)
         res_dict[tuple(lst[1][0])] = lst[0]
 
-    # for i in to_proc:
-    #     proc(i)
+    for i in to_proc:
+        proc(i)
 
-    with ThreadPool(100) as pool:
-        pool.map(proc, tuple(to_proc))
+    # with ThreadPool(10) as pool:
+    #     pool.map(proc, tuple(to_proc))
     return res_dict
 
 
