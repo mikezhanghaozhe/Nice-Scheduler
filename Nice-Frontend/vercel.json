@@ -1,8 +1,7 @@
 {
     "functions": {
       "api/course_scheduler.js": {
-        "memory": 512,
-        "excludeFiles": "*"
+        "memory": 512
       }
     }
   }
