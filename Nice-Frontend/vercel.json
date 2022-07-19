@@ -1,7 +1,8 @@
 {
     "functions": {
       "api/course_scheduler.py": {
-        "memory": 512
+        "memory": 512,
+        "excludeFiles": "*"
       }
     }
   }
