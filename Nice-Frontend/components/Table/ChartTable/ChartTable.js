@@ -42,14 +42,14 @@ export default function ChartTable(props) {
   // temporary function to test endpoint api
   const planner = useEffect(() => {
     fetch(process.env.NEXT_PUBLIC_PLAN_URL, {
-      method: "GET",
+      method: "POST",
       // mode: 'no-cors', // no-cors, *cors, same-origin
-      // headers: {
-      //   'Content-Type': 'text/plain'
-      // },
-      // body: JSON.stringify(chartCourses),
+      headers: {
+        "Content-Type": "text/plain",
+      },
+      body: JSON.stringify(chartCourses),
     })
-      .then((res) => console.log(res))
+      .then((res) => console.log(res.json()))
       .then((data) => console.log(data));
   }, [chartCourses]);
 
