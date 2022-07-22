@@ -6,6 +6,7 @@ import Description from './Description/Description';
 
 const CellTooltipTitle = forwardRef(({catalogInfo, ysToInstrDic, instrToYsDic, instructorYS, cField, cNum}, ref) => {
     const [expand, setExpand] = useState(false);
+    const [commentType, setCommentType] = useState();
     const [commentInsYS, setCommentInsYS] = useState({});
 
     useImperativeHandle(ref, () => ({
@@ -24,6 +25,7 @@ const CellTooltipTitle = forwardRef(({catalogInfo, ysToInstrDic, instrToYsDic, i
                     <EvalScores
                                 instructorYS = {instructorYS} 
                                 setCommentInsYS = {setCommentInsYS}
+                                setCommentType = {setCommentType}
                                 ysToInstrDic = {ysToInstrDic}
                                 instrToYsDic = {instrToYsDic}
                                 cField = {cField}
@@ -35,6 +37,7 @@ const CellTooltipTitle = forwardRef(({catalogInfo, ysToInstrDic, instrToYsDic, i
             </div>
             <EvalComments 
                          instructorYS = {instructorYS}
+                         commentType = {commentType}
                          commentInsYS = {commentInsYS}
                          ysToInstrDic = {ysToInstrDic}
                          instrToYsDic = {instrToYsDic}

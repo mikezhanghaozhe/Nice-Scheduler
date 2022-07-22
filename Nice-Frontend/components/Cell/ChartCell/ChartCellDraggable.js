@@ -5,17 +5,19 @@ import ChartCell from './ChartCell';
 
 export default function ChartCellDraggable(props){
     const [{isDragging}, drag] = useDrag(() => ({
-      type: CONSTANTS.DRAGGABLECELL,
-      item: {cField: props.cField, cNum: props.cNum, setInQueueF: props.setInQueueF, setYearSemF: props.setYearSemF, isAlreadyTaken: props.isAlreaTaken, primaryColorIdx: props.primaryColorIdx},
-      end: (item, monitor) => {
-        if(monitor.getDropResult() && 
-            (monitor.getDropResult().dropResult === CONSTANTS.QueueTableDroppable_DROPRESULT_SUCCESS 
-              || monitor.getDropResult().dropResult ===  CONSTANTS.ChartSemesterTableDroppable_DROPRESULT_SUCESS)){
-          props.destructCourRow(props.cField, props.cNum);
-          
-          // setInqueue = true, after successfully dropped into QueueTable
-          if(monitor.getDropResult().dropResult === CONSTANTS.QueueTableDroppable_DROPRESULT_SUCCESS){
-            props.setInQueueF(true);
+      type: CONSTANTS.DRAGTYPE_CHARTCELLDRAGGABLE,
+      item: {cField: props.cField, cNum: props.cNum, colorIdx: props.colorIdx, setInQueue: props.setInQueue},
+      canDrag: () => {
+        return !props.isAlreadyTaken;
+      },
+      end: ({setInQueue}, monitor) => {
+        if(monitor.didDrop()){
+          props.destrCourRow();
+
+          if(monitor.getDropResult().DROPTYPE === CONSTANTS.DROPTYPE_QUEUETABLEDROPPABLE){
+            if(setInQueue){
+              setInQueue(true);
+            }
           }
         }
       },
@@ -36,7 +38,7 @@ export default function ChartCellDraggable(props){
           <ChartCell  isDragging = {isDragging} 
                       cField = {props.cField} 
                       cNum = {props.cNum}
-                      primaryColorIdx = {props.primaryColorIdx}
+                      colorIdx = {props.colorIdx}
                       />
         </div>
     );

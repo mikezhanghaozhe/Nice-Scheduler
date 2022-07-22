@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useLayoutEffect } from 'react';
 import InfoBlock from './InfoBlock';
 import DegreeSearchBar from './DegreeSearchBar';
 
@@ -7,18 +7,20 @@ export default function UpperBlock(props) {
     const [scrollPos, setScrollPos] = useState(0);
     const [pos, setPos] = useState(0);
     const [opacity, setOpacity] = useState(100);
-    const [change, setChange] = useState(false);
     const[visible, setVisible] = useState("visible");
 
     const [height, setHeight] = useState(0);
     const ref = useRef(null);
+
+    const change = props.change;
+    const setChange = props.setChange;
 
     const topPos = {
         top: pos,
         opacity: opacity,
     }
     const scrollThreshold = 0;
-    const delta = 50;
+    const delta = 100;
 
     useEffect(()=>{
         window.addEventListener("scroll", onScroll);
@@ -40,7 +42,7 @@ export default function UpperBlock(props) {
         const scrollDelta = Math.abs(scrollPos - scrollThreshold)
         if (scrollDelta <= delta && fold === false){
             return;
-        } else if (scrollDelta <= delta && fold === true){
+        } else if (scrollDelta < delta && fold === true){
             setFold(false);
             setPos(0);
             setOpacity(100);
@@ -61,8 +63,8 @@ export default function UpperBlock(props) {
             <div className="sticky-top">
                 {
                     change || props.zoom ?
-                    <div className='box-expand-horizontal appear-fast sticky-top d-flex'>
-                        <DegreeSearchBar isFold = {true}/>
+                    <div className='box-expand-horizontal appear-down sticky-top d-flex'>
+                        <DegreeSearchBar setSearchDeg = {props.setSearchDeg} setSearchClass = {props.setSearchClass} isFold = {true}/>
                         <InfoBlock uppCredit={40} totalHours={120} progress={42} isFold = {true}/>
                     </div>
                     :
@@ -70,9 +72,9 @@ export default function UpperBlock(props) {
                 }
             </div>
       
-            <div ref={ref} style={{ position: "-webkit-sticky", position: "sticky", top: 0, visibility: visible}}>
+            <div ref={ref} style={{ visibility: visible}}>
                 <div className={'d-flex upper-block' } style={topPos}>
-                        <DegreeSearchBar isFold = {false}/>
+                        <DegreeSearchBar setSearchDeg = {props.setSearchDeg} setSearchClass = {props.setSearchClass} isFold = {false}/>
                         <InfoBlock uppCredit={40} totalHours={120} progress={42} isFold = {false}/>
                 </div>
             </div>

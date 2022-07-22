@@ -39,9 +39,17 @@ export default function EvalScoresSuccess(props){
         if(ifInsSet && ifYsSet){
             props.setCommentInsYS({instructor: instructor, yearSem: yearSem});
             
-            const score = props.scores.filter((score)=>score.instructor === instructor && yearSem === `${score.year} ${score.semester}`);
+            const scores = props.scores.filter((score)=>score.instructor === instructor && yearSem === `${score.year} ${score.semester}`);
 
-            setSpecScore(score[0]);
+            for(let score of scores){
+                if(score.instructor_evaluations){
+                    setSpecScore(score);
+                    setIfspecScoreSet(true);
+                    return;
+                }
+            }
+
+            setSpecScore(scores[0]);
             setIfspecScoreSet(true);
         }
     },[instructor, yearSem]);
@@ -172,7 +180,7 @@ export default function EvalScoresSuccess(props){
                                     </tbody>
                                 </Table>
                                 <div className='d-flex justify-content-end'>
-                                    <Button onClick={props.setExpand} className='btn btn-secondary btn-sm bg-transparent border-transparent color-light-purple mt-0'> Student comments {'>>'} </Button>
+                                    <Button onClick={()=>{props.setExpand();props.setCommentType("Course");}} className='btn btn-secondary btn-sm bg-transparent border-transparent color-light-purple mt-0'> Student comments {'>>'} </Button>
                                 </div>
                             </div>
                             {
@@ -233,6 +241,9 @@ export default function EvalScoresSuccess(props){
                                                         responses={instructor_evaluation.Class_Atmosphere['Responses']}/>
                                         </tbody>
                                     </Table>
+                                    <div className='d-flex justify-content-end'>
+                                        <Button onClick={()=>{props.setExpand();props.setCommentType(instructor_evaluation.instructor);}} className='btn btn-secondary btn-sm bg-transparent border-transparent color-light-purple mt-0'> Student comments {'>>'} </Button>
+                                    </div>
                                 </div>)
                             }
                         </>

@@ -14,54 +14,39 @@ const processYearLable = (yearPos) => {
     }
 }
 
-export default function ChartYearTable({setChartCourses, yearPos, historyCourses, zoom, setZoom}){
-    const processedHistoryCourses = useMemo(()=>{
-        /**
-         * API specification
-         * {
-         *      courseInfo: {cField: string, cNum: string, isAlreadyTaken: true/false},
-         *      semesterPos: int,
-         *      yearPos: int,
-         * }
-         */
-        let result = []; 
-        for (let historyCourseInfo of historyCourses) {
-            if(historyCourseInfo.yearPos === yearPos){
-                result.push(historyCourseInfo);
-            }
-        }
-        return result;
-    }, []);
-
+export default function ChartYearTable(props){
     return (
         <>
-            <h3>{processYearLable(yearPos)}</h3>
+            <h3>{processYearLable(props.yearPos)}</h3>
             <div className="row p-2">
                 <ChartSemesterTableDroppable    key = {1}
-                                                yearPos = {yearPos}
+                                                yearPos = {props.yearPos}
                                                 semesterPos = {1}
-                                                historyCourses = {processedHistoryCourses}
-                                                setChartCourses = {setChartCourses}
-                                                zoom = {zoom}   
-                                                setZoom = {setZoom}
+                                                chartYearCourses = {props.chartCourses.filter(({yearPos})=>yearPos===props.yearPos)}
+                                                isFutureDic = {props.isFutureDic}
+                                                setChartCourses = {props.setChartCourses}
+                                                zoom = {props.zoom}   
+                                                setZoom = {props.setZoom}
                 />
 
                 <ChartSemesterTableDroppable    key = {2}
-                                                yearPos = {yearPos}
+                                                yearPos = {props.yearPos}
                                                 semesterPos = {2}
-                                                historyCourses = {processedHistoryCourses}
-                                                setChartCourses = {setChartCourses}
-                                                zoom = {zoom}   
-                                                setZoom = {setZoom}
+                                                chartYearCourses = {props.chartCourses.filter(({yearPos})=>yearPos===props.yearPos)}
+                                                isFutureDic = {props.isFutureDic}
+                                                setChartCourses = {props.setChartCourses}
+                                                zoom = {props.zoom}   
+                                                setZoom = {props.setZoom}
                 />
 
                 <ChartSemesterTableDroppable    key = {3}
-                                                yearPos = {yearPos}
+                                                yearPos = {props.yearPos}
                                                 semesterPos = {3}
-                                                historyCourses = {processedHistoryCourses}
-                                                setChartCourses = {setChartCourses}
-                                                zoom = {zoom}   
-                                                setZoom = {setZoom}
+                                                chartYearCourses = {props.chartCourses.filter(({yearPos})=>yearPos===props.yearPos)}
+                                                isFutureDic = {props.isFutureDic}
+                                                setChartCourses = {props.setChartCourses}
+                                                zoom = {props.zoom}   
+                                                setZoom = {props.setZoom}
                 />
             </div>
         </>

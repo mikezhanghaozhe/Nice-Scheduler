@@ -8,7 +8,7 @@ import CourseBtnGeneral from '../../Cell/CourseBtnGeneral';
 export default function ScheduleTable(props) {
   const years = ["Student", "Freshman", "Sophomore", "Junior", "Senior"];
   return (
-    <div className='container pt-5 px-5 pb-0 mb-0 text-white box-expand-vertical box-expand-horizontal'>
+    <div className='container pt-5 px-5 pb-0 mb-0 text-white box-expand-vertical' style={{width: "78vw"}}>
       <div className='d-flex align-items-end justify-content-between' style={{width: "400px"}}>
         <h1 className='m-0 p-0'> {years[props.year] + " " + props.semester + "  "} </h1>
         <Image src={backFromSchedule} alt = "go back button" priority={true} style={{height: "20px", cursor: 'pointer'}}

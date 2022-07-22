@@ -73,10 +73,10 @@ export default function CourseBtnGeneral({btnType, color=0, name, time = null}) 
     
     return (
         <button type="button" 
-                className={"mb-2 btn rounded-corners glowing-border-" + borderColor + " px-3 fs-6"} 
+                className={"btn rounded-corners glowing-border-" + borderColor + " px-3 fs-6"} 
                 style={{backgroundColor:`${btnColors[color]}`, 
                 color: `${txtColor}`, 
-                opacity: `${opac}`, width: "7em"}} 
+                opacity: `${opac}`, width: "7.5em"}} 
                 disabled = {disable}>
             <div className={schedule? "text-bold": ""}> {name} </div>
             {time ? <div className="text-dark" style={{fontSize: "10pt"}}>{time} </div> : <></>}

@@ -21,6 +21,7 @@ export default function EvalComments(props) {
       return  <></>
   
   return <EvalCommentsSuccess instructorYS = {props.instructorYS}
+                              commentType = {props.commentType}
                               commentInsYS = {props.commentInsYS}
                               ysToInstrDic = {props.ysToInstrDic}
                               instrToYsDic = {props.instrToYsDic}

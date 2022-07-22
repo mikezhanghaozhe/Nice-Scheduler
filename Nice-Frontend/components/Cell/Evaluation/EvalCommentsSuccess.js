@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useMemo} from 'react';
 import { Scrollbars } from 'react-custom-scrollbars';
 import EvalComment from './EvalComment';
 
@@ -9,11 +9,25 @@ export default function EvalCommentsSuccess(props) {
     if(props.commentInsYS){
       const {instructor, yearSem} = props.commentInsYS;
       if(instructor && yearSem){
-        const comment = props.comments.filter((comment)=>comment.instructor === instructor && yearSem === `${comment.year} ${comment.semester}`);
+        const comments = props.comments.filter((comment)=>comment.instructor === instructor && yearSem === `${comment.year} ${comment.semester}`);
+        for(let comment of comments){
+          if(comment.comments && comment.instructor_comments){
+            setSpecComment({comments: comment.comments, instructor_comments: comment.instructor_comments});
+            return;
+          }
+        }
         setSpecComment({comments: comment[0].comments, instructor_comments: comment[0].instructor_comments});
       }
     }
-  },[props.commentInsYS])
+  },[props.commentInsYS]);
+
+  const courseComment = useMemo(()=>{
+    return specComment && specComment.comments ? specComment.comments : [];
+  }, [specComment])
+
+  const instruComment = useMemo(()=>{
+    return specComment && specComment.instructor_comments ? specComment.instructor_comments : [];
+  }, [specComment])
 
   return (
       props.expand ?
@@ -23,11 +37,17 @@ export default function EvalCommentsSuccess(props) {
                   <i onClick={props.setExpand} className="bi bi-caret-left-fill fs-6 color-purple" style={{cursor: "pointer"}}></i>
                 </div>
                 <div className='pt-5 px-2'>
-                  {
-                    specComment.comments.map((comment, idx)=>
+                {
+                    props.commentType === 'Course'
+                    ?
+                    courseComment.map((comment, idx)=>
                       <EvalComment key={idx} num = {idx} comment = {comment}/>
                     )
-                  }
+                    :
+                    instruComment.filter(({instructor}) => instructor === props.commentType)[0].comments.map((comment, idx)=>
+                      <EvalComment key={idx} num = {idx} comment = {comment}/>
+                    )
+                }
                 </div>
               </Scrollbars>
           </div>

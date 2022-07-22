@@ -24,7 +24,8 @@ export default function EvalScores(props){
                 </div>)
 
     return <EvalScoresSuccess scores = {data} 
-                              instructorYS = {props.instructorYS} 
+                              instructorYS = {props.instructorYS}
+                              setCommentType = {props.setCommentType}
                               setCommentInsYS = {props.setCommentInsYS}
                               ysToInstrDic = {props.ysToInstrDic}
                               instrToYsDic = {props.instrToYsDic}

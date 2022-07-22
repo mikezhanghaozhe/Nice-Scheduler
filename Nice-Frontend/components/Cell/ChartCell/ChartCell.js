@@ -6,7 +6,7 @@ export default function ChartCell(props){
     const cellLook = useMemo(() => {
       return (
         <div style={{width: "100%"}}>
-          <CourseBtnGeneral btnType={'major'} color={props.primaryColorIdx} name={`${props.cField} ${props.cNum}`}/>
+          <CourseBtnGeneral btnType={'major'} color={props.colorIdx} name={`${props.cField} ${props.cNum}`}/>
         </div>
       )
     }, []);

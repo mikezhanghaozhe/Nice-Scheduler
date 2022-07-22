@@ -1,8 +1,13 @@
 /**
  * dnd context
  */
- export const DRAGGABLECELL = 'DraggableCell'
-
+ export const DRAGTYPE_QUEUECELLDRAGGABLE = 'DRAGTYPE_QUEUECELLDRAGGABLE';
+ export const DRAGTYPE_CHARTCELLDRAGGABLE = 'DRAGTYPE_CHARTCELLDRAGGABLE';
+ export const DRAGTYPE_SELECTIONCELLDRAGGABLE = 'DRAGTYPE_SELECTIONCELLDRAGGABLE';
+ export const DROPTYPE_QUEUETABLEDROPPABLE = 'DROPTYPE_QUEUETABLEDROPPABLE';
+ export const DROPTYPE_CHARTTABLEDROPPABLE = 'DROPTYPE_CHARTTABLEDROPPABLE';
+ export const DROPTYPE_QUEUETRASHDROPPABLE = 'DROPTYPE_QUEUETRASHDROPPABLE';
+ 
  /**
   * QueueTableDroppable
   */
@@ -12,7 +17,7 @@
   /**
    * ChartSemesterTableDroppable
    */
-  export const History_Course_Primary_Color_Idx = 6;
+  export const ChartSemesterTableDroppable_NUM_COURSES_PER_SEMESTER = 7;
   export const ChartSemesterTableDroppable_DROPRESULT_SUCESS = 'drop successful on ChartSemesterTableDroppable';
   export const ChartSemesterTableDroppable_DROPRESULT_FAIL_PREV_TAKEN = 'drop fail - course previously taken';
   export const ChartSemesterTableDroppable_DROPRESULT_FAIL_FULLY_OCCUPIED = 'drop fail - area fully occupied';
