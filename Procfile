@@ -1,0 +1,1 @@
+web: gunicorn --workers=65 --threads=128 backend.wsgi
