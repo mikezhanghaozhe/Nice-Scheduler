@@ -237,7 +237,7 @@ def model():
     trueResult = defaultdict(list)
     added = []
     for item in rawResult:
-        timeInfo = item.time[0]
+        timeInfo = item.semester
         trueResult[timeInfo].append(item)
         added.append(item.name)
 
