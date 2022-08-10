@@ -16,8 +16,7 @@ def front(request):
     except:
         return JsonResponse({'status': 'error'})
 
-    if (not 'inputCourse' in data) or (not 'existCourse' in data) 
-            or (not 'plan_start' in data) or (not 'plan_end' in data):
+    if (not 'inputCourse' in data) or (not 'existCourse' in data) or (not 'plan_start' in data) or (not 'plan_end' in data):
         return JsonResponse({'status': 'error'})
 
     inputCourse = data['inputCourse']
