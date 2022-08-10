@@ -10,12 +10,24 @@ import json
 
 @csrf_exempt
 def front(request):
-    data = json.loads(request.body.decode('utf-8'))
-    print(data)
+    try:
+        data = json.loads(request.body.decode('utf-8'))
+        print(data)
+    except:
+        return JsonResponse({'status': 'error'})
+
+    if (not 'inputCourse' in data) or (not 'existCourse' in data) 
+            or (not 'plan_start' in data) or (not 'plan_end' in data):
+        return JsonResponse({'status': 'error'})
+
+    inputCourse = data['inputCourse']
+    existCourse = data['existCourse']
+    plan_start = data['plan_start']
+    plan_end = data['plan_end']
     print(request.method)
     if request.method == 'POST':
         res = JsonResponse(
-            {'status': 'success', 'result': json.dumps(new_sched(), default=lambda o: o.__dict__)})
+            {'status': 'success', 'result': json.dumps(new_sched(inputCourse, existCourse, plan_start, plan_end), default=lambda o: o.__dict__)})
         res['Access-Control-Allow-Origin'] = '*'
         return res
     else:
