@@ -1,0 +1,8 @@
+{
+    "functions": {
+      "api/modelDeploy.py": {
+        "memory": 512,
+        "excludeFiles": "{components,.next,algos,public,firebase,context,lib,pages,styles,utils,node_modules}/**"
+      }
+    }
+  }
