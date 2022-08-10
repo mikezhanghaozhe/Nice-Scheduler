@@ -10,6 +10,8 @@ import json
 
 @csrf_exempt
 def front(request):
+    data = json.loads(request.body.decode('utf-8'))
+    print(data)
     print(request.method)
     if request.method == 'POST':
         res = JsonResponse(
