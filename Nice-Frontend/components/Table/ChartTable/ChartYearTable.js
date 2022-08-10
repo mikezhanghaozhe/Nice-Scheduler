@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import ChartSemesterTableDroppable from './ChartSemesterTableDroppable';
 
 const processYearLable = (yearPos) => {
@@ -20,33 +20,42 @@ export default function ChartYearTable(props){
             <h3>{processYearLable(props.yearPos)}</h3>
             <div className="row p-2">
                 <ChartSemesterTableDroppable    key = {1}
-                                                yearPos = {props.yearPos}
                                                 semesterPos = {1}
+
+                                                chartErr = {props.chartErr}
+                                                rowIdToRemove = {props.rowIdToRemove}
+                                                yearPos = {props.yearPos}
                                                 chartYearCourses = {props.chartCourses.filter(({yearPos})=>yearPos===props.yearPos)}
-                                                isFutureDic = {props.isFutureDic}
+                                                pastSet = {props.pastSet}
                                                 setChartCourses = {props.setChartCourses}
-                                                zoom = {props.zoom}   
                                                 setZoom = {props.setZoom}
+                                                setSchYS = {props.setSchYS}
                 />
 
                 <ChartSemesterTableDroppable    key = {2}
-                                                yearPos = {props.yearPos}
                                                 semesterPos = {2}
+
+                                                chartErr = {props.chartErr}
+                                                rowIdToRemove = {props.rowIdToRemove}
+                                                yearPos = {props.yearPos}
                                                 chartYearCourses = {props.chartCourses.filter(({yearPos})=>yearPos===props.yearPos)}
-                                                isFutureDic = {props.isFutureDic}
+                                                pastSet = {props.pastSet}
                                                 setChartCourses = {props.setChartCourses}
-                                                zoom = {props.zoom}   
                                                 setZoom = {props.setZoom}
+                                                setSchYS = {props.setSchYS}
                 />
 
                 <ChartSemesterTableDroppable    key = {3}
-                                                yearPos = {props.yearPos}
                                                 semesterPos = {3}
+
+                                                chartErr = {props.chartErr}
+                                                rowIdToRemove = {props.rowIdToRemove}
+                                                yearPos = {props.yearPos}
                                                 chartYearCourses = {props.chartCourses.filter(({yearPos})=>yearPos===props.yearPos)}
-                                                isFutureDic = {props.isFutureDic}
+                                                pastSet = {props.pastSet}
                                                 setChartCourses = {props.setChartCourses}
-                                                zoom = {props.zoom}   
                                                 setZoom = {props.setZoom}
+                                                setSchYS = {props.setSchYS}
                 />
             </div>
         </>

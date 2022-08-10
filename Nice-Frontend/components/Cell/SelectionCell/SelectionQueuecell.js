@@ -5,7 +5,7 @@ import CellTooltip from '../CellTooltip';
 export default function SelectionQueuecell(props){
     const cellLook = useMemo(() => {
       return (
-        <div onClick = {props.setSelect} style={{width: "100%"}}>
+        <div onClick = {props.setSelect} style={{width: "fit-content"}}>
           <CourseBtnGeneral  btnType={'selected'} color={props.colorIdx} name={`${props.cField} ${props.cNum}`}/>
         </div>
       )

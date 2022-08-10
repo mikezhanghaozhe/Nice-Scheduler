@@ -9,20 +9,6 @@
  export const DROPTYPE_QUEUETRASHDROPPABLE = 'DROPTYPE_QUEUETRASHDROPPABLE';
  
  /**
-  * QueueTableDroppable
-  */
- export const QueueTableDroppable_DROPRESULT_SUCCESS = 'drop successful on QueueTableDroppable';
- export const QueueTableDroppable_DROPRESULT_FAIL = 'drop fail - course previously taken';
- 
-  /**
-   * ChartSemesterTableDroppable
-   */
-  export const ChartSemesterTableDroppable_NUM_COURSES_PER_SEMESTER = 7;
-  export const ChartSemesterTableDroppable_DROPRESULT_SUCESS = 'drop successful on ChartSemesterTableDroppable';
-  export const ChartSemesterTableDroppable_DROPRESULT_FAIL_PREV_TAKEN = 'drop fail - course previously taken';
-  export const ChartSemesterTableDroppable_DROPRESULT_FAIL_FULLY_OCCUPIED = 'drop fail - area fully occupied';
- 
- /**
   * SelectionCellProducer
   */
  
@@ -63,17 +49,16 @@
    }));
  
    /**
-    * ChartCell
-    * QueueCell
-    * SelectionCell
-    * SelectionQueueCell
     * Evaluation
-    * dbQuery
     */
-   export const REQUESTTYPE_COURSE_COMPLETECRN = 'requestCourseCompleteCrn';
-   export const REQUESTTYPE_COURSEEVAL_SCORE_SEMESTER_YEAR = 'requestCourseEvalScoreAtYearSem';
-   export const REQUESTTYPE_COURSEEVAL_COMMENTS_SEMESTER_YEAR = 'requestCourseEvalCommentsAtYearSem';
-   export const REQUESTTYPE_COURSE_CATALOG_INFO = 'requestCourseCatalogInfo';
-   export const REQUESTTYPE_MAJOR_REQUIREMENT_INFO = 'requestMajorRequirementInfo';
-   export const REQUESTTYPE_ALLCOURSENAMES = 'requestAllCourseNames';
-   export const REQUESTTYPE_ALLDEGREENAMES = 'requestAllDegreeNames';
+   export const REQUESTTYPE_COURSEEVAL_SCORE_SEMESTER_YEAR = 'REQUESTTYPE_COURSEEVAL_SCORE_SEMESTER_YEAR';
+   export const REQUESTTYPE_COURSEEVAL_COMMENTS_SEMESTER_YEAR = 'REQUESTTYPE_COURSEEVAL_COMMENTS_SEMESTER_YEAR';
+   
+   /**
+    * User info
+    */
+   export const REQUESTTYPE_USERINFO_GETUSERSETTING = 'REQUESTTYPE_USERINFO_GETUSERSETTING';
+   export const REQUESTTYPE_USERINFO_CREATEUSERSETTING = 'REQUESTTYPE_USERINFO_CREATEUSERSETTING';
+   export const REQUESTTYPE_USERINFO_UPLOADUSERSETTING = 'REQUESTTYPE_USERINFO_UPLOADUSERSETTING';
+   export const REQUESTTYPE_USERINFO_UPDATEQUEUECELL = 'REQUESTTYPE_USERINFO_UPDATEQUEUECELL';
+   export const REQUESTTYPE_USERINFO_UPDATEDEGREEPACK = 'REQUESTTYPE_USERINFO_UPDATEDEGREEPACK';

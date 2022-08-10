@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Tooltip from "@material-ui/core/Tooltip";
 import Image from 'next/image';
+import { signIn } from 'next-auth/react';
 import logo from "../images/SVG/logo.svg";
 import mirrorLeft from "../images/SVG/mirrorLeft.svg";
 import mirrorRight from "../images/SVG/mirrorRight.svg";
@@ -53,14 +54,15 @@ export default function LogInPage() {
         
        
         <div className='p-5 d-flex flex-column align-items-end appear'>
-            <div style={{width: "30vw", marginTop: "10vh", marginRight: "10vw", backgroundColor: "rgba(20, 20, 20, 0.9)", zIndex: 50}} className="p-5 rounded-corners">
+            <div style={{width: "30vw", marginTop: "10vh", marginRight: "10vw", backgroundColor: "rgba(20, 20, 20, 0.9)", zIndex: 50}} className="p-5 rounded-corners text-white">
                 <div className='d-flex justify-content-center align-items-center poppins' style={{width: "100%"}}>
                     <div style={{width: "2.5vw"}} className="px-2">
                         <Image src={logo} className="m-0 p-0" priority={true}/>
                     </div>
-                    <h1 className='text-white mb-4 pt-3'>LOGIN</h1>
+                    <h1 className='text-white mb-2 pt-3'>LOGIN</h1>
                 </div>
-                <form className='text-white poppins'>
+                <p className='color-light-grey mb-4 text-center'>Please login / signup to continue. </p>
+                {/* <form className='text-white poppins'>
                     <div>User Email</div>
                     <div className="input-group mb-3">
                         <input type="email" className="form-control" placeholder="Email" required/>
@@ -77,13 +79,19 @@ export default function LogInPage() {
 
                     <p className='mt-5' style={{fontSize: "10pt", cursor: "pointer"}} onClick={()=>{router.push("/register")}}> Don't have an account? Click here to register. </p>
                 </form>
+                <hr style={{borderTop: "1px solid white"}} /> */}
+                
                 <hr style={{borderTop: "1px solid white"}} />
-
-                <Tooltip title="Login with GMail account">
-                    <div className='btn btn-outline-light' style={{borderRadius: "100%", paddingLeft: "10px", paddingRight: "10px"}}>
-                        <i className="bi bi-google" style={{cursor: "pointer"}}></i>
-                    </div>
-                </Tooltip>
+                <div className='d-flex flex-column align-items-center justify-content-center'>
+                    <p className='pt-3'> *We only support <font className="text-bold">"@rice.edu"</font> GMails. </p>
+                    <Tooltip title="Login/SignUp with GMail account">
+                        <div className='btn btn-outline-light me-2' style={{borderRadius: "100%", paddingLeft: "10px", paddingRight: "10px"}}>
+                            <i className="bi bi-google" onClick={()=>signIn('google')} style={{cursor: "pointer"}}></i>
+                        </div>
+                    </Tooltip>
+                    
+                </div>
+               
                 
                 
 

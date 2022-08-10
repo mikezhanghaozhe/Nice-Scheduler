@@ -31,21 +31,39 @@ export default function EvalCommentsSuccess(props) {
 
   return (
       props.expand ?
-          <div style={{paddingTop: 20, paddingBottom: 20, width: 300, backgroundColor: "rgba(255, 255, 255, 0.3)"}} className="p-2">
+          <div style={{paddingTop: 20, paddingBottom: 20, width: 300, backgroundColor: "rgba(250, 250, 250, 0.17)"}} >
             <Scrollbars style={{ width: "100%", height: "100%", position: "relative"}} autoHide={true}>
                 <div style={{position: "absolute", right: 5, top: 5}}>
-                  <i onClick={props.setExpand} className="bi bi-caret-left-fill fs-6 color-purple" style={{cursor: "pointer"}}></i>
+                  <i onClick={props.setExpand} className="bi bi-caret-left-fill fs-6 color-light-purple" style={{cursor: "pointer"}}></i>
                 </div>
-                <div className='pt-5 px-2'>
+                <div className='pt-5 px-3'>
                 {
                     props.commentType === 'Course'
                     ?
-                    courseComment.map((comment, idx)=>
-                      <EvalComment key={idx} num = {idx} comment = {comment}/>
+                    (
+                      courseComment.length === 0
+                      ?
+                      <div className='d-flex flex-column justify-content-center align-items-center'>
+                          <i class="bi bi-folder-x fs-2"></i>
+                          <div>No past course comments available for this course.</div>
+                      </div>
+                      :
+                      courseComment.map((comment, idx)=>
+                        <EvalComment key={idx} num = {idx} comment = {comment}/>
+                      )
                     )
                     :
-                    instruComment.filter(({instructor}) => instructor === props.commentType)[0].comments.map((comment, idx)=>
-                      <EvalComment key={idx} num = {idx} comment = {comment}/>
+                    (
+                      instruComment.length === 0 || instruComment.filter(({instructor}) => instructor === props.commentType)[0].comments.length === 0
+                      ?
+                      <div className='d-flex flex-column justify-content-center align-items-center'>
+                          <i class="bi bi-folder-x fs-2"></i>
+                          <div>No past instructor comments available for this course.</div>
+                      </div>
+                      :
+                      instruComment.filter(({instructor}) => instructor === props.commentType)[0].comments.map((comment, idx)=>
+                        <EvalComment key={idx} num = {idx} comment = {comment}/>
+                      )
                     )
                 }
                 </div>

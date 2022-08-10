@@ -10,8 +10,11 @@ export default function CourseBtnGeneral({btnType, color=0, name, time = null}) 
     const [borderColor, setBorderColor] = useState("purple");
     const [opac, setOpac] = useState(100);
     const [disable, setDisable] = useState(false);
+    const [fontSize, setFontSize] = useState("10pt");
+    const [btnSize, setBtnSize] = useState("6.4em");
 
     const [schedule, setSchedule] = useState(false);
+   
 
     useEffect(()=>{
         switch(btnType){
@@ -21,6 +24,7 @@ export default function CourseBtnGeneral({btnType, color=0, name, time = null}) 
                 setBorderColor("purple");
                 setOpac(100);
                 setDisable(false);
+                setSchedule(false);
                 break;
             case "special":
                 setTxtColor("#99DBFF");
@@ -28,6 +32,7 @@ export default function CourseBtnGeneral({btnType, color=0, name, time = null}) 
                 setBorderColor("blue");
                 setOpac(100);
                 setDisable(false);
+                setSchedule(false);
                 break;
             case "selected":
                 setTxtColor("black");
@@ -35,6 +40,7 @@ export default function CourseBtnGeneral({btnType, color=0, name, time = null}) 
                 setBorderColor("purple");
                 setOpac(100);
                 setDisable(false);
+                setSchedule(false);
                 break;
             case "non-selected":
                 setTxtColor("black");
@@ -42,6 +48,7 @@ export default function CourseBtnGeneral({btnType, color=0, name, time = null}) 
                 setBorderColor("purple");
                 setOpac(10);
                 setDisable(true);
+                setSchedule(false);
                 break;
             case "disabled":
                 setTxtColor("black");
@@ -49,6 +56,7 @@ export default function CourseBtnGeneral({btnType, color=0, name, time = null}) 
                 setBorderColor("grey");
                 setOpac(100);
                 setDisable(true);
+                setSchedule(false);
                 break;
 
             case "schedule":
@@ -60,12 +68,22 @@ export default function CourseBtnGeneral({btnType, color=0, name, time = null}) 
                 setSchedule(true);
                 break;
 
+            case "chart":
+                setTxtColor("#F4AFFF");
+                setBtnColors(btnColorsMajRequire);
+                setBorderColor("purple");
+                setOpac(100);
+                setDisable(false);
+                setSchedule(false);
+                break;
+
             default:
                 setTxtColor("#F4AFFF");
                 setBtnColors(btnColorsMajRequire);
                 setBorderColor("purple");
                 setOpac(100);
                 setDisable(false);
+                setSchedule(false);
                 break;
         }
     })
@@ -73,13 +91,15 @@ export default function CourseBtnGeneral({btnType, color=0, name, time = null}) 
     
     return (
         <button type="button" 
-                className={"btn rounded-corners glowing-border-" + borderColor + " px-3 fs-6"} 
+                className={"btn rounded-corners glowing-border-" + borderColor + " px-2 fs-6"} 
                 style={{backgroundColor:`${btnColors[color]}`, 
                 color: `${txtColor}`, 
-                opacity: `${opac}`, width: "7.5em"}} 
+                opacity: `${opac}`, 
+                width: `${btnSize}`,
+            }} 
                 disabled = {disable}>
-            <div className={schedule? "text-bold": ""}> {name} </div>
-            {time ? <div className="text-dark" style={{fontSize: "10pt"}}>{time} </div> : <></>}
+            <div className={schedule? "text-bold": ""} style={{fontSize: `${fontSize}`}}> {name} </div>
+            {time ? <div className="text-dark" style={{fontSize: "9pt"}}>{time} </div> : <></>}
         </button>
     )
 }

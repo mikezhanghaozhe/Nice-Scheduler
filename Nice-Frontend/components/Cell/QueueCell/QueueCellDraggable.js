@@ -8,26 +8,28 @@ export default function QueueCellDraggable(props){
 
     const [{isDragging}, drag] = useDrag(() => ({
         type: CONSTANTS.DRAGTYPE_QUEUECELLDRAGGABLE,
-        item: {cField: props.cField, cNum: props.cNum, colorIdx: props.colorIdx, setInQueue: setInQueue, removeQueueCell: props.removeItSelf},
+        item: {cField: props.cField, cNum: props.cNum, colorIdx: props.colorIdx, setInQueue: setInQueue},
         end: (item, monitor) => {
           if(monitor.didDrop()){
-            setInQueue(false);
+            if(monitor.getDropResult().DROPTYPE === CONSTANTS.DROPTYPE_QUEUETRASHDROPPABLE){
+              // if dropped in queueTrash
+              props.removeItSelf();
+            }else if(monitor.getDropResult().DROPTYPE  === CONSTANTS.DROPTYPE_CHARTTABLEDROPPABLE){
+              // if dropped in chartTable
+              setInQueue(false);
+            }
           }
         },
         collect: monitor => ({
           isDragging: !!monitor.isDragging(),
         }),
       }));
+
+
     return (
         isInQueue
         ?
-          <div  ref={drag}
-                style={{
-                  userSelect: 'none',
-                  opacity: isDragging ? 0 : 1,
-                  cursor: isDragging ? 'move' : 'grab',
-                }}
-            >
+          <div ref={drag}>
               <QueueCell  isInQueue = {isInQueue}
                           isDragging = {isDragging} 
                           cField = {props.cField} 

@@ -12,14 +12,15 @@ export default function CellTooltip(props){
     <Tooltip leaveDelay = {1000} onClose={()=>memoInstructorYS(evalRef.current.getInstructorYS())} {...props} classes={{ popper: className }} />
   ))(({ theme }) => ({
     [`& .${tooltipClasses.tooltip}`]: {
-      backgroundColor: "rgba(150, 150, 150, 0.97)",
-      backgroundColor: "#888888",
+      backgroundColor: "rgba(145, 145, 145, 0.7)",
       color: "#000000",
       maxWidth: 800,
+      fontFamily: 'Open Sans',
       fontSize: theme.typography.pxToRem(12),
       borderRadius: '10px',
       padding: 0,
       overflow: "hidden",
+      backdropFilter: "blur(9px)"
     }
   }));
   const context = useAppContext();
@@ -71,6 +72,9 @@ const instrToYsDic = useMemo(()=>{
                               instrToYsDic = {instrToYsDic}
                               cField = {props.cField}
                               cNum = {props.cNum}
+                              chartCell = {props.chartCell}
+                              warning = {props.warning}
+                              warningMsg = {props.warningMsg}
                               />
         </div>
       }

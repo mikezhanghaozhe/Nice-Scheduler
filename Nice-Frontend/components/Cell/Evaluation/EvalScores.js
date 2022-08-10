@@ -1,7 +1,7 @@
 import React from 'react';
 import useSWR from 'swr'
 import * as CONSTANTS from '../../Constants';
-import MySpinner from './Spinner';
+import MySpinner from '../../BackgroundElements/Spinner';
 import EvalScoresSuccess from './EvalScoresSuccess';
 
 export default function EvalScores(props){
@@ -13,7 +13,7 @@ export default function EvalScores(props){
         cNum: props.cNum
     }
 
-    var url = new URL(process.env.NEXT_PUBLIC_DB_QUERY_REQUEST_URL);
+    var url = new URL(process.env.NEXT_PUBLIC_MONGO_EVALINFO_REQUEST_URL);
     url.search = new URLSearchParams(param);
 
     const { data, error } = useSWR(url.toString(), fetcher);

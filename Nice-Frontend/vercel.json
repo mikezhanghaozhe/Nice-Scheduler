@@ -1,8 +1,0 @@
-{
-    "functions": {
-      "api/course_scheduler.py": {
-        "memory": 512,
-        "excludeFiles": "{components,.next,components,context,lib,pages,styles,utils,node_modules}/**"
-      }
-    }
-  }

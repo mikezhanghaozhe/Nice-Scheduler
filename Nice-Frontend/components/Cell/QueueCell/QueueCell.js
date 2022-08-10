@@ -5,7 +5,7 @@ import CellTooltip from '../CellTooltip';
 export default function QueueCell(props){
     const cellLook = useMemo(() => {
       return (
-        <div style={{width: "100%"}}>
+        <div style={{width: "fit-content"}} className="mb-2">
           <CourseBtnGeneral btnType={'major'} color={props.colorIdx} name={`${props.cField} ${props.cNum}`}/>
         </div>
       )
@@ -21,6 +21,8 @@ export default function QueueCell(props){
           <CellTooltip  cField = {props.cField}
                         cNum = {props.cNum}
                         cellLook = {cellLook}
+                        chartCell = {false}
+                        warning = ""
                         />
       );
 }

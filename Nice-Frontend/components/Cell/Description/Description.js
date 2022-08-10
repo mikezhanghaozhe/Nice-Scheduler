@@ -14,11 +14,8 @@ export default function Description({catalogInfo}){
             <Typography color="white">
                 <span style={{      fontSize: '14pt',
                                     paddingTop: '25pt',
-                                    marginLeft: '0',
-                                    marginRight: '0',
-                                    marginBottom: 0,
-                                    paddingBottom: 0,
                                     fontWeight: 'bold',
+                                    fontFamily: 'Poppins',
                             }}>
                     Course Description
                 </span>
@@ -35,16 +32,17 @@ export default function Description({catalogInfo}){
                 :
                 <div>
                     <div style={{marginLeft: '.5cm', fontSize: '12pt', paddingRight: 10}} className="mb-3 mt-2">
-                        <strong>Course Name: </strong>{catalogInfo.Name}<br/>
-                        <strong>Long Title: </strong>{catalogInfo.LTitle}<br/>
-                        <strong>Credit Hours: </strong>{catalogInfo.Credit}<br/>
-                        <strong>Course Department: </strong>{catalogInfo.Department}<br/>
-                        <strong>Language of Instruction: </strong>{catalogInfo.Linstruct}<br/>
+                        <strong>Course Name: </strong><font className="color-light-purple">{catalogInfo.Name}</font><br/>
+                        <strong>Long Title: </strong><font className="color-light-purple">{catalogInfo.LTitle}</font><br/>
+                        <strong>Credit Hours: </strong><font className="color-light-grey">{catalogInfo.Credit}</font><br/>
+                        <strong>Course Department: </strong><font className="color-light-grey">{catalogInfo.Department}</font><br/>
+                        <strong>Language of Instruction: </strong><font className="color-light-grey">{catalogInfo.Linstruct}</font><br/>
                         <strong>Course Description: </strong><br/>
                         <span style={{marginLeft: '1cm'}}>{catalogInfo.Description}</span>
                     </div>
                 </div>
             }
+            <hr className='mb-2 mt-1'/>
         </>
       )
 }
