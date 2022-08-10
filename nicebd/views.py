@@ -13,7 +13,7 @@ def front(request):
     print(request.method)
     if request.method == 'POST':
         res = JsonResponse(
-            {'status': 'success', 'result': new_sched()})
+            {'status': 'success', 'result': json.dumps(new_sched(), default=lambda o: o.__dict__)})
         res['Access-Control-Allow-Origin'] = '*'
         return res
     else:

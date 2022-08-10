@@ -74,10 +74,6 @@ class Course:
     def __hash__(self) -> int:
         return hash((self.name, self.semester, self.time))
 
-    def toJSON(self):
-        return json.dumps(self, default=lambda o: o.__dict__,
-                          sort_keys=True, indent=4)
-
 def model():
     #These are inputs
     inputCourse = ['COMP 140', 'MATH 221', 'PSYC 101', 'FWIS 100', 'SPAN 141', 'COMP 182', 'MATH 222', 'LING 200', 'CHIN 332', 'FWIS 165', 'FOTO 210', 'MATH 331', 'MATH 354', 'COMP 215', 'ECON 100', 'STAT 315', 'COMP 310', 'MATH 401', 'ELEC 220', 'COMP 322', 'MATH 356', 'COMP 321', 'MATH 381', 'COMP 382']
