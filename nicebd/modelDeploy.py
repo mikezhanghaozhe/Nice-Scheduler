@@ -252,7 +252,7 @@ def model(inputCourse, existCourse, plan_start, plan_end):
 def do_GET(self):
     result, missed = self.model()
 
-def new_sched():
-    result, missed = model()
+def new_sched(inputCourse, existCourse, plan_start, plan_end):
+    result, missed = model(inputCourse, existCourse, plan_start, plan_end)
     print(result, missed)
     return {'table': result, 'missed': missed}
