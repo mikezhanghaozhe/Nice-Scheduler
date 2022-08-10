@@ -55,6 +55,17 @@ export default function ChartTable(props) {
   }, [props.chartTableCourses]);
 
   /**
+   * Temporary function to test api
+   */
+  useEffect(() => {
+    fetch("/api/modelDeploy", {
+      method: "POST"
+    })
+        .then((res) => console.log(res.json()))
+        .then((data) => console.log(data));
+  }, [chartCourses]);
+
+  /**
    * specification:
    * [
    *    {
