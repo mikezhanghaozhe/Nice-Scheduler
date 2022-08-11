@@ -119,6 +119,7 @@ def model(inputCourse, existCourse, plan_start, plan_end):
         for item in addedCourse.coreq:
             temp1.append(courseObjects[item])
 
+        '''
         #add avaliable, optimize using a reverse map in the future
         existName = []
         for item in existing:
@@ -145,6 +146,7 @@ def model(inputCourse, existCourse, plan_start, plan_end):
 
         for name in newCourses:
             temp1.extend(courseObjects[name])
+        '''
 
         #remove credit
         temp3 = []
@@ -217,9 +219,9 @@ def model(inputCourse, existCourse, plan_start, plan_end):
         ultResult = set()
         ultScore = 0
         for i in range(timeFrame[0], timeFrame[1]+1):
-            thresh = 2
+            thresh = 3
             if(len(inputNew) < 15):
-                thresh = 3
+                thresh = 5
             courseObjects = getCourseObjects(inputNew, (i, i), thresh)
             setWeight(courseObjects, coeff1, coeff2, coeff3, coeff4, coeff5, target_work, target_diff)
             testList = addNewCourse(courseObjects, existNew)
