@@ -29,7 +29,8 @@ DEBUG = True
 ALLOWED_HOSTS = ['nice-backend.herokuapp.com', '127.0.0.1', 'djanto-env.eba-s2yj2kv3.us-west-2.elasticbeanstalk.com',
                  'django-env.eba-s2yj2kv3.us-west-2.elasticbeanstalk.com',
                  'nice-sched.eba-s2yj2kv3.us-west-2.elasticbeanstalk.com',
-                 'niceplanner.eba-i53bcpin.us-west-2.elasticbeanstalk.com']
+                 'niceplanner.eba-i53bcpin.us-west-2.elasticbeanstalk.com',
+                 'www.schedulenice.com']
 
 
 # Application definition
