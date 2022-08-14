@@ -1,1 +1,1 @@
-web: gunicorn --workers=3 backend.wsgi
+web: gunicorn backend.wsgi
